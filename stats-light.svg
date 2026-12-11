@@ -9,7 +9,7 @@
         aria-labelledby="descId"
       >
         <title id="titleId">Panagiotis Drakatos&#39; GitHub Stats, Rank: A-</title>
-        <desc id="descId">Total Stars Earned: 521, Total Commits  : 1618, Total PRs: 38, Total Issues: 47, Contributed to (last year): 8</desc>
+        <desc id="descId">Total Stars Earned: 522, Total Commits  : 1618, Total PRs: 38, Total Issues: 47, Contributed to (last year): 8</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 86.62246550522899;
+        stroke-dashoffset: 86.6096405318514;
       }
     }
   
@@ -155,7 +155,7 @@
         x="224.01"
         y="12.5"
         data-testid="stars"
-      >521</text>
+      >522</text>
     </g>
   </g><g transform="translate(0, 21)">
     <g class="stagger" style="animation-delay: 600ms" transform="translate(25, 0)">
