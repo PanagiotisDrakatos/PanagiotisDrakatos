@@ -2,7 +2,7 @@
   <a href="https://panagiotisdrakatos.github.io/PanagiotisDrakatos/"><img src="./docs/banner.webp" width="100%" alt="Panagiotis Drakatos, blockchain engineer. Three rows of linked blocks, with a receipt passing between them."></a>
 </p>
 
-**Blockchain researcher & distributed systems engineer. 7 peer-reviewed IEEE/Springer publications. Creator of Adrestus (~300K LOC, solo).**
+**Blockchain researcher & distributed systems engineer. 7 IEEE/Springer publications. Creator of Adrestus (L1 blockchain, ~300K LOC).**
 
 [**Open the full version**](https://panagiotisdrakatos.github.io/PanagiotisDrakatos/) with 3D, diagrams you can explore and eight themes.
 
@@ -53,21 +53,56 @@ I built [**Adrestus**](https://github.com/Adrestus-net/Adrestus) in Java to find
 
 ## More projects
 
-**Blockchain**
-- [VDF4J](https://github.com/PanagiotisDrakatos/VDF4J): verifiable delay functions for Java. Slow to compute, quick to verify.
-- [Bitcoin and Ethereum node](https://github.com/PanagiotisDrakatos/Bitcoin-Ethereum-Node-With-One-Line): full nodes in Docker, started with one command.
+<table>
+<tr>
+<td valign="top" width="50%">
 
-**Privacy**
-- [T0rlib4j](https://github.com/PanagiotisDrakatos/T0rlib4j): control a Tor process from Java. There is an [Android version](https://github.com/PanagiotisDrakatos/T0rlib4Android) too.
-- [TraceMatrix](https://github.com/PanagiotisDrakatos/TraceMatrix): open-source intelligence tools in containers.
+**⛓️ Blockchain**
 
-**AI tools**
-- [ConsensusCouncilLLM](https://github.com/PanagiotisDrakatos/ConsensusCouncilLLM): a Rust prototype that checks AI-generated code against project policy.
-- [OpenLocalVoice](https://github.com/PanagiotisDrakatos/OpenLocalVoice): dictation and read-aloud that stay on your own machine.
+[**VDF4J**](https://github.com/PanagiotisDrakatos/VDF4J)<br>
+Verifiable delay functions for Java. Slow to compute, quick to verify.
 
-**Java and low level**
-- [Spring Boot login](https://github.com/PanagiotisDrakatos/SpringBoot-Registration-Login-ThePerfectExample): registration and login with Spring Security. My most-starred project.
-- [Memory and debugging](https://github.com/PanagiotisDrakatos/Memory-Management-and-Advanced-Debugging-techniques): how C++ objects sit in memory, step by step in GDB.
+[**Bitcoin and Ethereum node**](https://github.com/PanagiotisDrakatos/Bitcoin-Ethereum-Node-With-One-Line)<br>
+Full nodes in Docker, started with one command.
+
+</td>
+<td valign="top" width="50%">
+
+**🔒 Privacy**
+
+[**T0rlib4j**](https://github.com/PanagiotisDrakatos/T0rlib4j)<br>
+Control a Tor process from Java. There is an [Android version](https://github.com/PanagiotisDrakatos/T0rlib4Android) too.
+
+[**TraceMatrix**](https://github.com/PanagiotisDrakatos/TraceMatrix)<br>
+Open-source intelligence tools in containers.
+
+</td>
+</tr>
+<tr>
+<td valign="top" width="50%">
+
+**🤖 AI tools**
+
+[**ConsensusCouncilLLM**](https://github.com/PanagiotisDrakatos/ConsensusCouncilLLM)<br>
+A Rust prototype that checks AI-generated code against project policy.
+
+[**OpenLocalVoice**](https://github.com/PanagiotisDrakatos/OpenLocalVoice)<br>
+Dictation and read-aloud that stay on your own machine.
+
+</td>
+<td valign="top" width="50%">
+
+**☕ Java and low level**
+
+[**Spring Boot login**](https://github.com/PanagiotisDrakatos/SpringBoot-Registration-Login-ThePerfectExample)<br>
+Registration and login with Spring Security. My most-starred project.
+
+[**Memory and debugging**](https://github.com/PanagiotisDrakatos/Memory-Management-and-Advanced-Debugging-techniques)<br>
+How C++ objects sit in memory, step by step in GDB.
+
+</td>
+</tr>
+</table>
 
 <details>
 <summary><b>Numbers and activity</b></summary>
@@ -85,9 +120,11 @@ I built [**Adrestus**](https://github.com/Adrestus-net/Adrestus) in Java to find
 
 The jokes are mine. So is the responsibility for what I publish.
 
-- **Open to inspection.** Read my code, change it, and tell me what I got wrong.
-- **No fake maturity.** ConsensusCouncilLLM is still a prototype, and its README says so.
-- **Break it in the lab.** [JavaRansomware](https://github.com/PanagiotisDrakatos/JavaRansomware) is for learning and defense only, and [carries that warning](https://github.com/PanagiotisDrakatos/JavaRansomware#readme).
+<table>
+<tr><td width="30%"><b>Open to inspection</b></td><td>Read my code, change it, and tell me what I got wrong.</td></tr>
+<tr><td><b>No fake maturity</b></td><td>ConsensusCouncilLLM is still a prototype, and its README says so.</td></tr>
+<tr><td><b>Break it in the lab</b></td><td><a href="https://github.com/PanagiotisDrakatos/JavaRansomware">JavaRansomware</a> is for learning and defense only, and <a href="https://github.com/PanagiotisDrakatos/JavaRansomware#readme">carries that warning</a>.</td></tr>
+</table>
 
 ```java
 System.out.println("You've been warned.");
