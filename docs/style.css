@@ -155,3 +155,22 @@ button,a,select,summary{touch-action:manipulation}:is(button,a,select,summary,in
  #body ol.time{padding:20px 16px 0}#body ol.time li{grid-template-columns:54px 1fr;gap:32px}#body ol.time li:before{left:70px}#body ol.time li:after{left:65px}#body ol.time li>div{grid-template-columns:1fr}#body ol.time .ext{grid-column:1;grid-row:auto}#body .record details>p{padding-left:0}#body .openfile{padding:22px 18px;min-height:0}#body #route .entry{padding:18px;flex-direction:column;align-items:flex-start}.hello .cols>div+div{margin-top:0!important}.hello .cols>div:nth-child(3){margin-top:0!important}}
 @container (min-width:601px) and (max-width:740px){.hello .cols>div:nth-child(3){gap:12px;margin-top:0}}
 #body :is(a.ext,.kv a){display:inline-flex;align-items:center;gap:7px;padding-block:5px;margin-block:-5px}
+
+.gh-activity{margin-top:var(--gap);border-top:1px solid var(--edge);padding-top:32px}
+.gh-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.28fr);gap:clamp(20px,4vw,48px);align-items:start}
+.gh-grid>div{min-width:0}
+#body .gh-activity h3{margin:0 0 16px;font:650 var(--lead)/1.2 Text,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.gh-img{display:block;width:100%;margin-inline:auto;overflow:hidden;border-radius:10px}
+.gh-img img,.gh-img canvas{display:block;width:100%;height:auto;margin:0}
+.gh-metrics{max-width:480px;background:#fff;color-scheme:light}
+.gh-snake{max-width:880px}
+.gh-repo,.gh-snake{background:#0d1117}
+.gh-light .gh-repo,.gh-light .gh-snake{background:#fff}
+.gh-grid>.gh-projects{display:flex;flex-direction:column}
+.gh-grid>.gh-projects .gh-link{align-self:flex-start}
+.gh-cards{display:grid;gap:clamp(12px,2vw,24px)}
+.gh-img:hover,.gh-img:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.gh-link{display:inline-block;margin:18px 0 0;padding:8px 0;color:var(--ink)}
+.gh-chart{margin-top:32px;padding-top:24px;border-top:1px solid var(--edge)}
+.gh-img.gh-unavailable{background:var(--panel);color:var(--ink);padding:16px}
+@media(max-width:850px){.gh-grid{grid-template-columns:minmax(0,1fr);max-width:480px;margin:auto}.gh-repo{max-width:420px}}

@@ -104,18 +104,6 @@ How C++ objects sit in memory, step by step in GDB.
 </tr>
 </table>
 
-<details>
-<summary><b>Numbers and activity</b></summary>
-<br>
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PanagiotisDrakatos/PanagiotisDrakatos/output/github-snake-dark.svg">
-    <img src="https://raw.githubusercontent.com/PanagiotisDrakatos/PanagiotisDrakatos/output/github-snake.svg" width="100%" alt="A snake eating the GitHub contribution graph">
-  </picture>
-</p>
-<p align="center"><img src="./github-metrics.svg" alt="GitHub metrics, updated automatically"></p>
-</details>
-
 ## Jokes aside
 
 The jokes are mine. So is the responsibility for what I publish.
@@ -129,3 +117,20 @@ The jokes are mine. So is the responsibility for what I publish.
 ```java
 System.out.println("You've been warned.");
 ```
+
+## GitHub activity
+
+<p align="center">
+  <a href="https://panagiotisdrakatos.github.io/PanagiotisDrakatos/#chain/record">
+    <img src="./github-metrics.svg" alt="GitHub activity, contributions, issues and pull requests by status, including merged, open and closed">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/PanagiotisDrakatos?tab=overview">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PanagiotisDrakatos/PanagiotisDrakatos/output/github-snake-dark.svg">
+      <img src="https://raw.githubusercontent.com/PanagiotisDrakatos/PanagiotisDrakatos/output/github-snake.svg" width="100%" alt="A snake eating the GitHub contribution graph">
+    </picture>
+  </a>
+</p>
