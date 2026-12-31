@@ -1,0 +1,38 @@
+name: Sync profile numbers
+
+on:
+  workflow_run:
+    workflows: ["Metrics"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: profile-numbers
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+        (github.event.workflow_run.conclusion == 'success' &&
+         github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: scripts
+      - run: python3 -B scripts/test_profile_numbers.py
+      - name: Publish the verified Metrics revision and public profile totals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/profile_numbers.py --publish
