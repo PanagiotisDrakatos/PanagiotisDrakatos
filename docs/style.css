@@ -163,6 +163,12 @@ button,a,select,summary{touch-action:manipulation}:is(button,a,select,summary,in
 .gh-img{display:block;width:100%;margin-inline:auto;overflow:hidden;border:1px solid var(--edge);border-radius:var(--r);background:var(--panel);color:var(--fg)}
 .gh-img img,.gh-img canvas{display:block;width:100%;height:auto;margin:0}
 .gh-img img.gh-pending{visibility:hidden}
+.gh-metrics{--art-size:480 / 1501}.gh-repo{--art-size:390 / 140}.gh-snake{--art-size:880 / 192}
+@supports selector(:has(img)){
+ .gh-img:has(>.gh-pending)::before{content:"";display:block;width:100%;aspect-ratio:var(--art-size)}
+ .gh-img img.gh-pending{display:none}
+}
+@container(max-width:425px){#body .record .number-stamp{max-width:min(100%,36ch);min-height:3em;text-wrap:balance}}
 .gh-metrics{padding:clamp(6px,1cqi,12px);max-width:506px}
 .gh-snake{max-width:936px;padding:clamp(4px,1.8cqi,20px)}
 .gh-grid>.gh-projects{display:flex;flex-direction:column}
