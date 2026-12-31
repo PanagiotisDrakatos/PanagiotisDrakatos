@@ -73,3 +73,11 @@ jobs:
           plugin_topics_limit: 15
           plugin_topics_mode: starred
           plugin_topics_sort: stars
+
+  # Read the metrics commit on main once the writer has finished.
+  sync-numbers:
+    needs: github-metrics
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/numbers.yml

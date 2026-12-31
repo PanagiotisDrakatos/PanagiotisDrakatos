@@ -1,10 +1,7 @@
 name: Sync profile numbers
 
 on:
-  workflow_run:
-    workflows: ["Metrics"]
-    types: [completed]
-    branches: [main]
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -18,9 +15,9 @@ jobs:
   sync:
     if: >-
       github.ref == 'refs/heads/main' &&
-      (github.event_name == 'workflow_dispatch' ||
-        (github.event.workflow_run.conclusion == 'success' &&
-         github.event.workflow_run.head_repository.full_name == github.repository))
+      (github.event_name == 'schedule' ||
+       github.event_name == 'push' ||
+       github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
