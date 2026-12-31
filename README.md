@@ -2,7 +2,7 @@
   <a href="https://panagiotisdrakatos.github.io/PanagiotisDrakatos/"><img src="./docs/banner.webp" width="100%" alt="Panagiotis Drakatos, blockchain engineer. Three rows of linked blocks, with a receipt passing between them."></a>
 </p>
 
-**Blockchain researcher & distributed systems engineer. 7 IEEE/Springer publications. Creator of Adrestus (L1 blockchain, ~300K LOC).**
+**Blockchain researcher & distributed systems engineer. 7 peer-reviewed publications. Creator of Adrestus (L1 blockchain, ~300K LOC).**
 
 [**Open the full version**](https://panagiotisdrakatos.github.io/PanagiotisDrakatos/) with 3D, diagrams you can explore and eight themes.
 
