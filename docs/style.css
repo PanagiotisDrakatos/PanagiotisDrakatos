@@ -174,3 +174,9 @@ button,a,select,summary{touch-action:manipulation}:is(button,a,select,summary,in
 .gh-chart{margin-top:32px;padding-top:24px;border-top:1px solid var(--edge)}
 .gh-img.gh-unavailable{background:var(--panel);color:var(--ink);padding:16px}
 @media(max-width:850px){.gh-grid{grid-template-columns:minmax(0,1fr);max-width:480px;margin:auto}.gh-repo{max-width:420px}}
+#body .record .number-stamp{display:inline-block;margin:0 0 18px;font:500 var(--small)/1.5 Text,sans-serif;color:var(--soft);text-underline-offset:4px}
+#body .record .number-stamp:hover{color:var(--ink)}
+#body .record .metric-note{max-width:70ch;margin:0 0 20px;padding:0}
+#body .record .kv>div{grid-template-columns:minmax(0,1fr) max-content;gap:12px}
+#body .record .kv dt{overflow-wrap:anywhere}
+#body .record .years .plot{overflow-x:auto}
