@@ -247,3 +247,16 @@ button,a,select,summary{touch-action:manipulation}:is(button,a,select,summary,in
  #body .pager .dots{grid-column:1/-1;grid-row:1;min-width:0}
  #body .pager :is(.sq,.cta){width:100%}
 }
+#body .years button{position:relative}
+#body .years .y{order:1}
+#body .years .year-unit{position:absolute;inset:0 auto auto 0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (forced-colors:active){
+ #body .years .plot i,#body .record .split i{forced-color-adjust:none;background:CanvasText}
+ #body .years [aria-pressed=true] i{background:Highlight}
+ #body .years .v{opacity:1}
+ #body .years [aria-pressed=true] .y{font-weight:bold;text-decoration:underline}
+ #body .dot[aria-current],#themes [aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
+ #body .dot[aria-current]:focus-visible,#themes [aria-pressed=true]:focus-visible{outline:3px dashed CanvasText;outline-offset:-4px}
+ #body .dot::after{forced-color-adjust:none;background:CanvasText;opacity:1}
+ #body .dot[aria-current]::after{background:Highlight}
+}
