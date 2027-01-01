@@ -318,3 +318,6 @@ body.paused #tx-flow .tx-animate,#body .slide[inert] #tx-flow .tx-animate{animat
  #body #route .track button[aria-pressed=true]{border-bottom:3px solid Highlight}
  #body #route .track button:focus-visible{outline:2px dashed CanvasText;outline-offset:-6px}
 }
+
+#status{margin:0;padding-block:14vh}
+#roof #pause{min-width:40px}
