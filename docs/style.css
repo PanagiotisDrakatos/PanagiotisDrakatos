@@ -267,3 +267,54 @@ button,a,select,summary{touch-action:manipulation}:is(button,a,select,summary,in
  #body .dot::after{forced-color-adjust:none;background:CanvasText;opacity:1}
  #body .dot[aria-current]::after{background:Highlight}
 }
+
+#body #route .track{display:block;position:relative;isolation:isolate;padding:0}
+#body #route .track::before,#body #route .track::after{display:none}
+#body #route #tx-flow{--tx-repeat:infinite;width:100%;height:auto;min-height:48px}
+body.paused #tx-flow .tx-animate,#body .slide[inert] #tx-flow .tx-animate{animation:none!important}
+#body #route .track button{position:absolute;inset:0 auto 0 0;width:33.33333%;height:100%;margin:0;padding:0;border:0;border-radius:0;background:none;transform:none}
+#body #route .track button:nth-of-type(2){left:33.33333%}
+#body #route .track button:nth-of-type(3){left:66.66666%}
+#body #route .track button[aria-pressed=true]{box-shadow:inset 0 -3px var(--ink)}
+#body #route .track button:hover{background:rgb(146 251 193 / .06)}
+#body #route .track button:focus-visible{outline:2px solid var(--fg);outline-offset:-5px}
+@container(max-width:600px){#body #tx-flow text{font-size:36px}}
+@container(max-width:360px){#body #tx-flow text{font-size:42px}}
+
+#body #rs h2{font-size:min(var(--title),8.7cqi);text-wrap:balance}
+#body #rs .bibliography{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);gap:clamp(22px,5cqi,62px);margin-top:32px}
+#rs .bibliography section{min-width:0;overflow-wrap:anywhere}
+#rs .bibliography header{display:flex;position:static;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:0 0 14px;margin:0;min-height:0}
+#body #rs h3{font:600 clamp(18px,2.25cqi,24px)/1.28 Text,sans-serif;color:var(--fg);margin:0;scroll-margin-top:100px}
+#body #rs h3 span{font:500 .82em/1 Mono,monospace;color:var(--ink)}
+#body #rs header button{display:none;font-size:15px;min-height:40px;color:var(--ink)}
+#body #rs ol,#body #rs ul{list-style:none;margin:0;padding:0}
+#rs .bibliography li{padding:19px 0;border-top:1px solid var(--edge);margin:0}
+#rs .articles li{display:grid;grid-template-columns:auto 1fr;gap:clamp(10px,2cqi,20px)}
+#rs .articles time{color:var(--ink);font:500 15px/1.65 Mono,monospace}
+#body #rs .articles a,#body #rs h4{font:600 clamp(17px,1.9cqi,20px)/1.35 Text,sans-serif;color:var(--fg);letter-spacing:-.016em;margin:0;text-decoration:none}
+#body #rs .articles a:hover,#body #rs .articles a:focus-visible{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+#body #rs li span{display:block;font:400 14px/1.5 Mono,monospace;color:var(--soft);margin-top:5px}
+#body #rs .credits li span{color:var(--ink)}
+#body #rs li p{font:400 16px/1.52 Text,sans-serif;color:var(--fg);margin:8px 0 0}
+#body #rs .citations{display:flex;gap:4px 17px;flex-wrap:wrap;align-items:center;margin-top:5px}
+#body #rs .citations a,#body .record-link a{display:inline-flex;align-items:center;min-height:34px;font:500 15px/1.45 Mono,monospace;text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
+#body #rs .citations a:hover,#body .record-link a:hover{color:var(--fg)}
+#body .record-link{margin:14px 0}
+@container(max-width:760px){
+ #body #rs .bibliography{grid-template-columns:minmax(0,1fr);gap:36px}
+ #body #rs header button{display:inline-flex;align-items:center}
+ #body #rs .citations a{min-height:40px}
+}
+@container(max-width:350px){
+ #rs .articles li{grid-template-columns:minmax(0,1fr);gap:3px}
+ #body #rs h2{font-size:clamp(19px,8.6cqi,30px)}
+}
+#body #rs .articles a b{font-weight:600}
+#body #rs .articles li p{color:var(--soft)}
+#body #rs .articles a u{color:var(--ink);text-underline-offset:3px;white-space:nowrap}
+#body #rs .articles .citations a{font:500 15px/1.45 Mono,monospace;color:var(--ink);text-decoration:underline}
+@media(forced-colors:active){
+ #body #route .track button[aria-pressed=true]{border-bottom:3px solid Highlight}
+ #body #route .track button:focus-visible{outline:2px dashed CanvasText;outline-offset:-6px}
+}
