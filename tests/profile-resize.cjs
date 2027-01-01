@@ -50,6 +50,16 @@ async function check(browser, width) {
     await page.locator('.pager .dot').last().click()
     await page.locator('#fwd').click()
     await page.waitForFunction(() => location.hash === '#shell')
+    // Older links also put the route in the query. A fragment takes priority.
+    for (const [url, id] of [
+      ['?theme=chain/arch', 'arch'],
+      ['?theme=cyberface%2Fvoice', 'intro'],
+      ['?theme=chain/arch#dusk/rs', 'rs']
+    ]) {
+      await page.goto('http://profile.test/' + url)
+      await page.waitForFunction(section => location.hash === '#shell/' + section &&
+        document.querySelector('.slide:not([inert])')?.dataset.slide === section, id)
+    }
     assert.deepEqual(errors, [])
   } finally {
     await page.close()

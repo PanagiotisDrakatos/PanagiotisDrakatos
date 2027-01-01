@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://panagiotisdrakatos.github.io/PanagiotisDrakatos/"><img src="./docs/banner.webp" width="100%" alt="Panagiotis Drakatos, blockchain engineer. Three rows of linked blocks, with a receipt passing between them."></a>
+  <a href="https://panagiotisdrakatos.github.io/PanagiotisDrakatos/"><img src="./docs/banner.webp" width="100%" alt="Panagiotis Drakatos. Open the interactive Terminal profile."></a>
 </p>
 
 **Blockchain researcher & distributed systems engineer. 7 peer-reviewed publications. Creator of Adrestus (L1 blockchain, ~200K lines of Java).**
