@@ -10,7 +10,7 @@
   <a href="https://panagiotisdrakatos.github.io/PanagiotisDrakatos/">
     <picture>
       <source media="(max-width: 600px)" srcset="./assets/panel-phone.svg">
-      <img src="./assets/panel.svg" width="100%" alt="Coding in blood. Building on-chain, breaking off-chain. Corrupting reality.exe is 89% complete. I didn’t choose the glitch life—the glitch life chose me. If found offline, wait for respawn.">
+      <img src="./assets/panel.svg" width="100%" alt="What I do. Coding in blood (and Java Master). Building open-source governance and trust infrastructure. IPv6 blood, IPv4 sweat. Existing in 4D but perceiving in 3D (skill issue). Building on-chain. Breaking off-chain. Current mission. Corrupting reality.exe, 89% complete… Status. Alive (probably in Tor exit node). Wanted in 7 cyber districts. Quotes to live by. “Error 404: Sanity not found.” “Segmentation fault (core dumped) is just my way of saying hello.” “I didn’t choose the glitch life—the glitch life chose me.” Warning. Fueled by curiosity, strong coffee, and open-source conviction. If found offline, wait for respawn.">
     </picture>
   </a>
 </p>
