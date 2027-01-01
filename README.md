@@ -103,6 +103,23 @@ System.out.println("You've been warned.");
 ## GitHub numbers
 
 <p align="center">
+  <strong>GitHub Stats</strong><br>
+  Public activity · Updated daily
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PanagiotisDrakatos/PanagiotisDrakatos/profile-cards/stats-dark.svg">
+    <img src="https://raw.githubusercontent.com/PanagiotisDrakatos/PanagiotisDrakatos/profile-cards/stats-light.svg" alt="Public GitHub stats for stars, commits, pull requests, issues and repositories contributed to.">
+  </picture>
+</p>
+
+<p align="center">
+  <strong>GitHub Metrics</strong><br>
+  Public and private contributions · Updated hourly
+</p>
+
+<p align="center">
   <a href="https://panagiotisdrakatos.github.io/PanagiotisDrakatos/#shell/record">
     <img src="./github-metrics.svg" alt="GitHub Metrics with commits, pull requests, issues, stars, languages and contributions. Open the interactive numbers.">
   </a>
