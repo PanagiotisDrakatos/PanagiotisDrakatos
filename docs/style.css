@@ -71,7 +71,7 @@
 .dgm [data-node-id]{cursor:pointer;outline:none;transition:opacity .16s}.dgm [data-node-id]:focus-visible rect{stroke-width:3}.dgm path[data-edge-from],.dgm g[data-edge-from]{transition:opacity .16s}
 .dgm svg.focus [data-node-id]:not(.hit){opacity:.28}.dgm svg.focus [data-edge-from]:not(.hit){opacity:.12}.dgm svg.focus path.hit{stroke-width:2.6;stroke-dasharray:8 6}
 @media(prefers-reduced-motion:no-preference){body:not(.paused) .dgm svg.focus path.hit{animation:flow .7s linear infinite}}@keyframes flow{to{stroke-dashoffset:-14}}
-.years{margin:0 0 34px;max-width:none}.years h3{font-size:20px;margin:0 0 6px}.years .plot{background:linear-gradient(var(--edge),var(--edge)) 0 calc(100% - 27px)/100% 1px no-repeat;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;border-bottom:0;height:186px}
+.years{margin:0 0 34px;max-width:none}.years h3{font-size:20px;margin:0 0 6px}.years .plot{background:linear-gradient(var(--edge),var(--edge)) 0 calc(100% - 27px)/100% 1px no-repeat;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(24px,1fr);grid-template-rows:1fr;align-items:end;border-bottom:0;height:186px}
 .years button{display:grid;gap:0;grid-template-rows:1fr auto auto;justify-items:center;align-items:end;height:100%;min-height:0;padding:0;border-radius:0;color:var(--soft);font:600 14px/1 Text,sans-serif;font-variant-numeric:tabular-nums}.years button:hover{background:none}
 .years i{display:block;width:min(34px,64%);border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--ink) 52%,var(--bg));transform-origin:50% 100%}.years .v{opacity:0;padding-bottom:7px;color:var(--fg)}.years .y{width:100%;height:27px;padding:9px 0 0;text-align:center}
 .years :is(.mark,[aria-pressed=true],button:hover) .v{opacity:1}.years :is([aria-pressed=true],button:hover) i{background:var(--ink)}.years [aria-pressed=true] .y{color:var(--ink)}.years .read b{color:var(--fg)}.years .src{border:0!important;padding:4px 0 0!important}
@@ -81,7 +81,10 @@
 button,a,select,summary{touch-action:manipulation}:is(button,a,select,summary,input):focus-visible{scroll-margin-block:90px}
 .dots{min-width:0}.dot{white-space:nowrap}@media(min-width:761px) and (max-width:1240px){.dot{padding:8px 8px;font-size:14px}}
 @media(min-width:761px) and (max-width:880px){.dots{gap:0}.dot{font-size:0;width:24px;padding:0}.dot:after{content:"";width:9px;height:9px;border-radius:50%;background:var(--soft);opacity:.55}.dot[aria-current]{box-shadow:none}.dot[aria-current]:after{background:var(--ink);opacity:1;transform:scale(1.35)}}
-@media(max-width:760px){.dot{width:17px}}
+@media(max-width:760px){
+ .dots{min-width:max-content}
+ .dot{flex:1 0 24px;width:24px;max-width:36px}
+}
 
 #body{--k:1;--display:calc(clamp(34px,4.6cqi,48px)*var(--k));--title:calc(clamp(28px,3.6cqi,36px)*var(--k));--head:calc(22px*var(--k));--lead:18px;--text:16px;--small:14px;--gap:24px;--r:12px;font-size:var(--text)}
 [data-theme=chain] #body{--k:1.12}[data-theme=phase] #body{--k:1.2}[data-theme=shell] #body{--k:.86}
@@ -232,3 +235,10 @@ button,a,select,summary{touch-action:manipulation}:is(button,a,select,summary,in
 #body .record .kv>div{grid-template-columns:minmax(0,1fr) max-content;gap:12px}
 #body .record .kv dt{overflow-wrap:anywhere}
 #body .record .years .plot{overflow-x:auto}
+#body .record .years button{min-width:0}
+#body .record .years .y b{color:inherit}
+@media(max-width:455px){
+ #body .pager{padding-inline:6px;gap:3px}
+ #body .pager :is(.sq,.cta){flex:0 1 44px;min-width:24px;width:44px;padding:0;font-size:0;gap:0}
+ #body .pager :is(.sq,.cta) svg{width:18px;height:18px}
+}
