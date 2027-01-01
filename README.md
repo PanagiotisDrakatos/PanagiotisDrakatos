@@ -1,13 +1,13 @@
 <p align="center">
-  <a href="https://panagiotisdrakatos.github.io/PanagiotisDrakatos/"><img src="./docs/banner.webp" width="100%" alt="Panagiotis Drakatos. Open the interactive Terminal profile."></a>
+  <a href="https://panagiotisdrakatos.github.io/PanagiotisDrakatos/themes.html"><img src="./docs/banner.webp" width="100%" alt="Panagiotis Drakatos. Open the interactive Terminal profile."></a>
 </p>
 
 **Blockchain researcher & distributed systems engineer. [8 publications](#papers--contributions). Creator of Adrestus (L1 blockchain, ~200K lines of Java).**
 
-[**Open the full version**](https://panagiotisdrakatos.github.io/PanagiotisDrakatos/) for the interactive terminal, project diagrams and live GitHub numbers.
+[**Open the full version**](https://panagiotisdrakatos.github.io/PanagiotisDrakatos/themes.html) to explore eight themes in 3D, project diagrams and live GitHub numbers.
 
 <p align="center">
-  <a href="https://panagiotisdrakatos.github.io/PanagiotisDrakatos/">
+  <a href="https://panagiotisdrakatos.github.io/PanagiotisDrakatos/themes.html">
     <picture>
       <source media="(max-width: 600px)" srcset="./assets/panel-phone.svg">
       <source media="(max-width: 1099px)" srcset="./assets/panel-tablet.svg">

@@ -49,7 +49,7 @@ async function exercise(browser, width, reduce) {
       return route.fulfill({ path: path.join(__dirname, '../docs', file) })
     })
     await page.goto('http://profile.test/?theme=chain/mr')
-    await page.waitForFunction(() => location.hash === '#shell/rs' && document.activeElement.id === 'credit-heading')
+    await page.waitForFunction(() => location.hash === '#chain/rs' && document.activeElement.id === 'credit-heading')
     await page.evaluate(() => { location.hash = '#shell/record' })
     await page.waitForSelector('.slide:not([inert]) #record')
     await page.locator('#record [data-go=jump-rs]').click()
@@ -57,7 +57,7 @@ async function exercise(browser, width, reduce) {
     await page.evaluate(() => { location.hash = '#shell/rv' })
     await page.waitForFunction(() => location.hash === '#shell/rs' && document.activeElement.id === 'credit-heading')
     await page.evaluate(() => { location.hash = '#blueprint/rs' })
-    await page.waitForFunction(() => location.hash === '#shell/rs' &&
+    await page.waitForFunction(() => location.hash === '#blueprint/rs' &&
       document.querySelector('.slide:not([inert]) #rs h2')?.textContent === 'Papers & Contributions')
     await page.evaluate(() => document.fonts.ready)
     assert.equal(await page.locator('.slide').count(), 9)
@@ -84,7 +84,7 @@ async function exercise(browser, width, reduce) {
         document.activeElement.getBoundingClientRect().bottom < innerHeight)
     }
     await page.locator('#rs [data-go=jump-ad]').click()
-    await page.waitForFunction(() => location.hash === '#shell/ad' &&
+    await page.waitForFunction(() => location.hash === '#blueprint/ad' &&
       document.querySelector('.slide:not([inert]) #tx-flow'))
     const flow = page.locator('#tx-flow')
     assert(await flow.evaluate((current, source) => {
@@ -104,7 +104,8 @@ async function exercise(browser, width, reduce) {
       const button = page.getByRole('button', { name, exact: true })
       await page.waitForFunction(() => {
         const d = document.querySelector('#deck')
-        return Math.abs(d.scrollLeft - 3 * d.clientWidth) < 2
+        const active = d.querySelector('.slide:not([inert])')
+        return active?.dataset.slide === 'ad' && Math.abs(d.scrollLeft - Array.from(d.children).indexOf(active) * d.clientWidth) < 2
       })
       const label = flow.locator('text').nth(index)
       await label.scrollIntoViewIfNeeded()

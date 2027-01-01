@@ -22,7 +22,7 @@ async function check(browser, width) {
     await page.goto('http://profile.test/')
     await page.waitForSelector('#deck')
     assert.equal(await page.title(), 'Panagiotis Drakatos · Terminal')
-    assert.equal(await page.locator('#themes,#choose,[data-go^=theme-]').count(), 0)
+    assert.equal(await page.locator('#themes [data-skin]').count(), 8)
     assert.equal(await page.locator('body').getAttribute('data-theme'), 'shell')
     await page.evaluate(() => document.fonts.ready)
     await page.locator('#fwd').click()
@@ -45,20 +45,20 @@ async function check(browser, width) {
       assert.equal(new URL(page.url()).hash, '#shell/pj')
     }
     await page.evaluate(() => { location.hash = '#chain/record' })
-    await page.waitForFunction(() => location.hash === '#shell/record' &&
+    await page.waitForFunction(() => location.hash === '#chain/record' &&
       document.querySelector('.slide:not([inert])')?.dataset.slide === 'record')
     await page.locator('.pager .dot').last().click()
     await page.locator('#fwd').click()
-    await page.waitForFunction(() => location.hash === '#shell')
+    await page.waitForFunction(() => location.hash === '#chain')
     // Older links also put the route in the query. A fragment takes priority.
-    for (const [url, id] of [
-      ['?theme=chain/arch', 'arch'],
-      ['?theme=cyberface%2Fvoice', 'intro'],
-      ['?theme=chain/arch#dusk/rs', 'rs']
+    for (const [url, id, key] of [
+      ['?theme=chain/arch', 'arch', 'chain'],
+      ['?theme=cyberface%2Fvoice', 'intro', 'cyberface'],
+      ['?theme=chain/arch#dusk/rs', 'rs', 'dusk']
     ]) {
       await page.goto('http://profile.test/' + url)
-      await page.waitForFunction(section => location.hash === '#shell/' + section &&
-        document.querySelector('.slide:not([inert])')?.dataset.slide === section, id)
+      await page.waitForFunction(([section, theme]) => location.hash === '#' + theme + '/' + section &&
+        document.querySelector('.slide:not([inert])')?.dataset.slide === section, [id, key])
     }
     assert.deepEqual(errors, [])
   } finally {
