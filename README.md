@@ -2,48 +2,30 @@
   <a href="https://panagiotisdrakatos.github.io/PanagiotisDrakatos/"><img src="./docs/banner.webp" width="100%" alt="Panagiotis Drakatos, blockchain engineer. Three rows of linked blocks, with a receipt passing between them."></a>
 </p>
 
-**Blockchain researcher & distributed systems engineer. 7 peer-reviewed publications. Creator of Adrestus (L1 blockchain, ~300K LOC).**
+**Blockchain researcher & distributed systems engineer. 7 peer-reviewed publications. Creator of Adrestus (L1 blockchain, ~200K lines of Java).**
 
 [**Open the full version**](https://panagiotisdrakatos.github.io/PanagiotisDrakatos/) with 3D, diagrams you can explore and eight themes.
 
-<table>
-<tr>
-<td valign="top" width="50%">
+<p align="center">
+  <a href="https://panagiotisdrakatos.github.io/PanagiotisDrakatos/">
+    <picture>
+      <source media="(max-width: 600px)" srcset="./assets/panel-phone.svg">
+      <img src="./assets/panel.svg" width="100%" alt="What I do. Coding in blood (and Java Master). Building open-source governance and trust infrastructure. IPv6 blood, IPv4 sweat. Existing in 4D but perceiving in 3D (skill issue). Building on-chain. Breaking off-chain. Current mission. Corrupting reality.exe, 89% complete… Status. Alive (probably in Tor exit node). Wanted in 7 cyber districts. Quotes to live by. “Error 404: Sanity not found.” “Segmentation fault (core dumped) is just my way of saying hello.” “I didn’t choose the glitch life—the glitch life chose me.” Warning. Fueled by curiosity, strong coffee, and open-source conviction. If found offline, wait for respawn.">
+    </picture>
+  </a>
+</p>
 
-**What I do**
+<details>
+<summary><strong>The truth behind the jokes</strong></summary>
 
-- 💻 Coding in blood (and Java Master)
-- 🔬 Building open-source governance and trust infrastructure
-- 🌐 IPv6 blood, IPv4 sweat
-- 🌌 Existing in 4D but perceiving in 3D (skill issue)
-- ⛓️ Building on-chain. Breaking off-chain.
+- **Coding in blood.** I wrote my [Spring Boot login](https://github.com/PanagiotisDrakatos/SpringBoot-Registration-Login-ThePerfectExample) as a student. It was one of my first attempts at getting authentication right.
+- **IPv6 blood, IPv4 sweat.** In 2016 I was trying to get a Windows app and a Java server to talk over [encrypted sockets](https://github.com/PanagiotisDrakatos/Universal-Encryption-Channel).
+- **Existing in 4D.** Time is the one dimension I can make expensive. [VDF4J](https://github.com/PanagiotisDrakatos/VDF4J) requires a sequence of steps to compute a result that others can verify quickly.
+- **Probably in a Tor exit node.** [T0rlib4j](https://github.com/PanagiotisDrakatos/T0rlib4j) lets my Java code control a Tor process. My whereabouts remain a mystery.
+- **Corrupting reality.exe.** So far, just pixels. My [image filters in C](https://github.com/PanagiotisDrakatos/Kernel_Image_Convolution) blur, sharpen and detect edges.
+- **Segmentation fault.** My [C++ memory tutorial](https://github.com/PanagiotisDrakatos/Memory-Management-and-Advanced-Debugging-techniques) walks through what happens in memory, one GDB step at a time.
 
-**⚠️ Warning**
-
-- Fueled by curiosity, strong coffee, and open-source conviction.
-- If found offline, wait for respawn.
-
-</td>
-<td valign="top" width="50%">
-
-**Current mission**
-
-- Corrupting reality.exe ███████▒▒ 89% complete…
-
-**Status**
-
-- ✅ Alive (probably in Tor exit node)
-- ⚠️ Wanted in 7 cyber districts
-
-**Quotes to live by**
-
-- _"Error 404: Sanity not found."_
-- _"Segmentation fault (core dumped) is just my way of saying hello."_
-- _"I didn't choose the glitch life—the glitch life chose me."_
-
-</td>
-</tr>
-</table>
+</details>
 
 ## A blockchain, from the ledger to the wallet
 
@@ -119,12 +101,6 @@ System.out.println("You've been warned.");
 ```
 
 ## GitHub activity
-
-<p align="center">
-  <a href="https://panagiotisdrakatos.github.io/PanagiotisDrakatos/#chain/record">
-    <img src="./github-metrics.svg" alt="GitHub activity, contributions, issues and pull requests by status, including merged, open and closed">
-  </a>
-</p>
 
 <p align="center">
   <a href="https://github.com/PanagiotisDrakatos?tab=overview">
