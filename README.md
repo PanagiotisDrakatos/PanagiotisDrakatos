@@ -2,7 +2,7 @@
   <a href="https://panagiotisdrakatos.github.io/PanagiotisDrakatos/"><img src="./docs/banner.webp" width="100%" alt="Panagiotis Drakatos. Open the interactive Terminal profile."></a>
 </p>
 
-**Blockchain researcher & distributed systems engineer. 7 peer-reviewed publications. Creator of Adrestus (L1 blockchain, ~200K lines of Java).**
+**Blockchain researcher & distributed systems engineer. [8 publications](#papers--contributions). Creator of Adrestus (L1 blockchain, ~200K lines of Java).**
 
 [**Open the full version**](https://panagiotisdrakatos.github.io/PanagiotisDrakatos/) for the interactive terminal, project diagrams and live GitHub numbers.
 
@@ -30,6 +30,10 @@
 ## A blockchain, from the ledger to the wallet
 
 I built [**Adrestus**](https://github.com/Adrestus-net/Adrestus) in Java to find out how a chain can split its work across zones. An [explorer](https://github.com/Adrestus-net/Adrestus-Transaction-Explorer) and a [wallet](https://github.com/Adrestus-net/AdrestusWallet) followed. The design is described in a [2022 paper](https://doi.org/10.1016/j.bcra.2022.100093).
+
+[Follow a transfer through consensus to its receipt](https://panagiotisdrakatos.github.io/PanagiotisDrakatos/#shell/ad) and open the commit for each step.
+
+<a href="https://panagiotisdrakatos.github.io/PanagiotisDrakatos/#shell/ad"><img src="./assets/transfer.svg" width="100%" alt="Transfer → Consensus → Receipt. Follow an Adrestus transaction across two zones and explore the code for each step."></a>
 
 <a href="https://panagiotisdrakatos.github.io/PanagiotisDrakatos/#shell/arch"><img src="./docs/adrestus.webp" width="100%" alt="Main dependencies between the Adrestus modules. The API starts consensus, consensus builds blocks in the core, the core sends them through the network, and the network reads the ledger. The ledger stores state in a trie and verifies it with the crypto module."></a>
 
@@ -99,6 +103,67 @@ The jokes are mine. So is the responsibility for what I publish.
 ```java
 System.out.println("You've been warned.");
 ```
+
+<!-- record-start -->
+## Papers & Contributions
+
+[Open in Terminal](https://panagiotisdrakatos.github.io/PanagiotisDrakatos/#shell/rs)
+
+### Publications (8)
+
+| Year | Paper |
+| --- | --- |
+| 2024 | [A blockchain datastore for scalable IoT workloads using data decaying](https://doi.org/10.1007/s10619-024-07441-9)<br>Distributed and Parallel Databases |
+| 2022 | [Adrestus: Secure, scalable blockchain technology in a decentralized ledger via zones](https://doi.org/10.1016/j.bcra.2022.100093)<br>Blockchain: Research and Applications |
+| 2022 | [Blockchain Data Management for IoT Applications](https://doi.org/10.1109/mdm55031.2022.00076)<br>IEEE MDM |
+| 2021 | [Triastore: A Web 3.0 Blockchain Datastore for Massive IoT Workloads](https://doi.org/10.1109/mdm52706.2021.00038)<br>IEEE MDM |
+| 2021 | [Rapid Blockchain Scaling with Efficient Transaction Assignment](https://doi.org/10.1109/seeda-cecnsm53056.2021.9566222)<br>SEEDA-CECNSM |
+| 2021 | [Towards a Blockchain Database for Massive IoT Workloads](https://doi.org/10.1109/icdew53142.2021.00021)<br>IEEE ICDE Workshops |
+| 2017 | [Botnet Command and Control Architectures Revisited: Tor Hidden Services and Fluxing](https://doi.org/10.1007/978-3-319-68786-5_41)<br>WISE · Springer |
+| 2016 | [A load and channel aware dynamic point selection algorithm for LTE-A CoMP networks](https://doi.org/10.1109/temu.2016.7551928)<br>IEEE TEMU |
+
+### Open-source contributions (13)
+
+**Adrestus** · Maintainer · 01/2027<br>
+I removed a defunct website link from the project documentation. [PR #3](https://github.com/Adrestus-net/Adrestus/pull/3)
+
+**XPipe 25.5** · Release credit · 12/2026<br>
+I reported a Linux directory permissions issue. The project credits the report in its 25.5 release notes. [Changelog · Security](https://github.com/xpipe-io/xpipe/blob/25.5/dist/changelog/25.5.md)
+
+**Herdr Over9k** · Merged · 11–12/2026<br>
+I added per-agent timelines and grouped tasks by branch. I also fixed the status shown for stopped teammates. [PR #10](https://github.com/herunan/herdr-over9k/pull/10) · [PR #5](https://github.com/herunan/herdr-over9k/pull/5)
+
+**Herdr** · Bug report · 11/2026<br>
+I reported stale terminal output after a shell restart. [Issue #920](https://github.com/herdrdev/herdr-app/issues/920)
+
+**Herdr Mods** · Bug reports · 11/2026<br>
+I documented helper selection and shell compatibility problems on Windows and WSL. [Issue #24](https://github.com/munza/herdr-mods/issues/24) · [Issue #25](https://github.com/munza/herdr-mods/issues/25)
+
+**rulesync** · Bug report · 09/2026<br>
+I reported a path dependency in generated Kimi Code hooks. The maintainer added an opt-out. [Issue #3238](https://github.com/dyoshikawa/rulesync/issues/3238) · [Upstream fix](https://github.com/dyoshikawa/rulesync/pull/3247)
+
+**Microsoft WSL** · Reproduction · 08/2026<br>
+I independently reproduced a WSL session failure under sustained load and compared the conditions. [Issue #41286](https://github.com/microsoft/WSL/issues/41286#issuecomment-5422698437)
+
+**Oh My ClaudeCode** · Bug report · 08/2026<br>
+I reported a worker startup regression on POSIX. The maintainer merged the fix. [Issue #3655](https://github.com/Yeachan-Heo/oh-my-claudecode/issues/3655) · [Upstream fix](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/3657)
+
+**Hermes Agent** · Code review · 05/2026<br>
+I reviewed Discord permissions and raised four cases. The author responded with changes and tests. [Review](https://github.com/NousResearch/hermes-agent/pull/18125#issuecomment-4357303741) · [Reply](https://github.com/NousResearch/hermes-agent/pull/18125#issuecomment-4358830975) · [Follow-up](https://github.com/NousResearch/hermes-agent/pull/19178)
+
+**Kimi Desktop** · Bug report · 05/2026<br>
+I documented a PDF preview failure on Windows. [Issue #2143](https://github.com/MoonshotAI/kimi-cli/issues/2143)
+
+**Claude Octopus** · Bug report · 04/2026<br>
+I traced a startup failure to relative paths when launching the MCP server. [Issue #260](https://github.com/nyldn/claude-octopus/issues/260) · [Reply](https://github.com/nyldn/claude-octopus/issues/260#issuecomment-4231742348)
+
+**Cline** · Bug report · 11/2025<br>
+I reported missing icons in the IntelliJ integration. [Issue #7485](https://github.com/cline/cline/issues/7485)
+
+**One Billion Row Challenge** · Merged · 01–02/2024<br>
+I iterated on a Java implementation for aggregating a billion temperature readings. [PR #515](https://github.com/gunnarmorling/1brc/pull/515) · [PR #641](https://github.com/gunnarmorling/1brc/pull/641) · [PR #693](https://github.com/gunnarmorling/1brc/pull/693)
+
+<!-- record-end -->
 
 ## GitHub numbers
 

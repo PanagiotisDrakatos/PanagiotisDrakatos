@@ -1,0 +1,154 @@
+// From repository root, with playwright-core and its browsers installed
+// node tests/profile-record.cjs chromium firefox webkit
+const fs = require('node:fs')
+const path = require('node:path')
+const assert = require('node:assert/strict')
+const pw = require('playwright-core')
+const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8')
+const md = read('README.md').replace(/\r\n/g, '\n')
+const record = md.match(/^<!-- record-start -->\n## Papers & Contributions\n([\s\S]*?)^<!-- record-end -->$/m)
+assert(record, 'Missing README section markers')
+const section = record[1]
+const refs = Array.from(section.matchAll(/\]\((https:\/\/(?:doi\.org|github\.com)\/[^)]+)\)/g), m => m[1])
+const projects = Array.from(section.matchAll(/^\*\*(.+?)\*\* · (.+)<br>\n(.+?) (\[.+)$/gm), m => [
+  m[1], m[2], m[3], Array.from(m[4].matchAll(/\[(.+?)\]\(([^)]+)\)/g), a => a.slice(1))
+])
+const titles = Array.from(section.matchAll(/^\| (\d{4}) \| \[(.+?)\]\(.+?\)<br>(.+) \|$/gm), m => m.slice(1))
+assert.equal(titles.length, 8)
+assert.equal(projects.length, 13)
+assert.equal(refs.length, 30)
+assert.equal(new Set(refs).size, 30)
+assert(refs.includes('https://github.com/xpipe-io/xpipe/blob/25.5/dist/changelog/25.5.md'))
+assert.match(md, /#shell\/ad"><img src="\.\/assets\/transfer\.svg"/)
+assert.match(md, /\[8 publications\]/)
+assert.doesNotMatch(md, /<details|7 peer-reviewed publications/)
+const svg = read('assets/transfer.svg').trim().replace(/\r\n/g, '\n')
+assert.doesNotMatch(svg, /<script|href="[^#]/i)
+
+async function exercise(browser, width, reduce) {
+  const page = await browser.newPage({ viewport: { width, height: 864 }, hasTouch: width <= 390, reducedMotion: reduce ? 'reduce' : 'no-preference' })
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  page.setDefaultTimeout(10000)
+  try {
+    await page.route('**/*', route => {
+      const url = new URL(route.request().url())
+      const file = url.pathname.slice(1) || 'index.html'
+      if (url.href === 'http://profile.test/assets/transfer.svg') {
+        return route.fulfill({ body: svg, contentType: 'image/svg+xml' })
+      }
+      if (url.origin !== 'http://profile.test' || !/^(?:[\w-]+\.(?:html|js|css|webp)|art\/[\w-]+\.svg)$/.test(file)) {
+        return route.abort()
+      }
+      return route.fulfill({ path: path.join(__dirname, '../docs', file) })
+    })
+    await page.goto('http://profile.test/?theme=chain/mr')
+    await page.waitForFunction(() => location.hash === '#shell/rs' && document.activeElement.id === 'credit-heading')
+    await page.evaluate(() => { location.hash = '#shell/record' })
+    await page.waitForSelector('.slide:not([inert]) #record')
+    await page.locator('#record [data-go=jump-rs]').click()
+    await page.waitForFunction(() => location.hash === '#shell/rs')
+    await page.evaluate(() => { location.hash = '#shell/rv' })
+    await page.waitForFunction(() => location.hash === '#shell/rs' && document.activeElement.id === 'credit-heading')
+    await page.evaluate(() => { location.hash = '#blueprint/rs' })
+    await page.waitForFunction(() => location.hash === '#shell/rs' &&
+      document.querySelector('.slide:not([inert]) #rs h2')?.textContent === 'Papers & Contributions')
+    await page.evaluate(() => document.fonts.ready)
+    assert.equal(await page.locator('.slide').count(), 9)
+    assert.equal(await page.locator('#rs details').count(), 0)
+    assert.deepEqual(await page.locator('#rs .articles a[href^="https://doi.org"], #rs .credits a').evaluateAll(links => links.map(a => a.href)), refs)
+    const decode = rows => page.evaluate(values => {
+      const text = s => Array.isArray(s) ? s.map(text) : new DOMParser().parseFromString(s, 'text/html').body.textContent
+      return text(values)
+    }, rows)
+    assert.deepEqual(await page.locator('#rs .articles li').evaluateAll(rows => rows.map(row =>
+      ['time', 'a b', 'a span'].map(sel => row.querySelector(sel).textContent.replace(' · DOI ↗', '')))), await decode(titles))
+    assert.deepEqual(await page.locator('#rs .articles u').evaluateAll(labels => labels.map(e => e.closest('a').href)), refs.slice(0, 8))
+    assert.equal(await page.locator('#rs .articles a[href="https://github.com/Adrestus-net/Adrestus"]').count(), 1)
+    assert.deepEqual(await page.locator('#rs .credits li').evaluateAll(rows => rows.map(row => [
+      ...['h4', 'span', 'p'].map(sel => row.querySelector(sel).textContent),
+      Array.from(row.querySelectorAll('a'), a => [a.textContent, a.href])
+    ])), await decode(projects))
+    assert.equal(await page.locator('#rs .articles li p').count(), 3)
+    assert(await page.locator('#rs').evaluate(e => e.scrollWidth <= e.clientWidth + 1))
+    if (width <= 390) {
+      await page.locator('[data-go=credits]').click()
+      await page.waitForFunction(() => document.activeElement.id === 'credit-heading' &&
+        document.activeElement.getBoundingClientRect().top >= 0 &&
+        document.activeElement.getBoundingClientRect().bottom < innerHeight)
+    }
+    await page.locator('#rs [data-go=jump-ad]').click()
+    await page.waitForFunction(() => location.hash === '#shell/ad' &&
+      document.querySelector('.slide:not([inert]) #tx-flow'))
+    const flow = page.locator('#tx-flow')
+    assert(await flow.evaluate((current, source) => {
+      const t = document.createElement('template')
+      t.innerHTML = source
+      return current.isEqualNode(t.content.firstElementChild)
+    }, svg))
+    const running = () => flow.locator('.tx-left').evaluate(e => getComputedStyle(e).animationName)
+    assert.equal(await running(), reduce ? 'none' : 'tx-left')
+    if (!reduce) {
+      await page.locator('#pause').click()
+      await page.waitForFunction(() => document.body.classList.contains('paused'))
+      assert.equal(await running(), 'none')
+    }
+    const commits = new Set()
+    for (const [index, name] of ['Transfer', 'Consensus', 'Receipt'].entries()) {
+      const button = page.getByRole('button', { name, exact: true })
+      await page.waitForFunction(() => {
+        const d = document.querySelector('#deck')
+        return Math.abs(d.scrollLeft - 3 * d.clientWidth) < 2
+      })
+      const label = flow.locator('text').nth(index)
+      await label.scrollIntoViewIfNeeded()
+      // WebKit can report the SVG origin for every text bounding box.
+      const point = await label.evaluate(el => {
+        const x = el.x.baseVal.getItem(0).value
+        const y = el.y.baseVal.getItem(0).value - parseFloat(getComputedStyle(el).fontSize) * 0.32
+        const pt = new DOMPoint(x, y).matrixTransform(el.getScreenCTM())
+        return [pt.x, pt.y]
+      })
+      assert.equal(await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.dataset.go, point), 'step-' + index)
+      if (width <= 390) await page.touchscreen.tap(...point)
+      else await page.mouse.click(...point)
+      await page.waitForFunction(i => document.querySelector('#route [aria-pressed=true]')?.dataset.go === 'step-' + i, index)
+      assert.equal(await button.getAttribute('aria-pressed'), 'true')
+      assert.equal(await page.locator('#route button[aria-pressed=true]').count(), 1)
+      assert.equal(await page.locator('#route h3').textContent(), ['Cross-zone transfer', 'Consensus', 'Receipt delivery'][index])
+      const href = await page.locator('#route .entry a').getAttribute('href')
+      assert.match(href, /^https:\/\/github\.com\/Adrestus-net\/Adrestus\/commit\/[a-f0-9]+$/i)
+      commits.add(href)
+    }
+    assert.equal(commits.size, 3)
+    await page.getByRole('button', { name: 'Transfer', exact: true }).press('Enter')
+    assert.equal(await page.locator('#route [aria-pressed=true]').getAttribute('data-go'), 'step-0')
+    await page.evaluate(async () => {
+      const image = new Image()
+      image.src = '/assets/transfer.svg'
+      image.width = 280
+      document.body.appendChild(image)
+      await image.decode()
+      const rect = image.getBoundingClientRect()
+      if (!image.naturalWidth || !image.naturalHeight || Math.abs(rect.height - rect.width * 196 / 900) > 1) {
+        throw new Error('Standalone diagram failed ' + [image.naturalWidth, image.naturalHeight, rect.width, rect.height])
+      }
+    })
+    assert.deepEqual(errors, [])
+  } finally { await page.close() }
+}
+
+async function main(engine) {
+  const browser = await pw[engine].launch()
+  try {
+    for (const width of [320, 390, 1366]) {
+      await exercise(browser, width, width === 390)
+      console.log(engine, width, 'record and transfer PASS')
+    }
+  } finally { await browser.close() }
+}
+const engines = process.argv.slice(2)
+Promise.all((engines.length ? engines : ['chromium']).map(main)).catch(e => {
+  console.error(e)
+  process.exitCode = 1
+})
