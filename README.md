@@ -4,7 +4,7 @@
 
 **Blockchain researcher & distributed systems engineer. 7 peer-reviewed publications. Creator of Adrestus (L1 blockchain, ~200K lines of Java).**
 
-[**Open the full version**](https://panagiotisdrakatos.github.io/PanagiotisDrakatos/) with 3D, diagrams you can explore and eight themes.
+[**Open the full version**](https://panagiotisdrakatos.github.io/PanagiotisDrakatos/) for the interactive terminal, project diagrams and live GitHub numbers.
 
 <p align="center">
   <a href="https://panagiotisdrakatos.github.io/PanagiotisDrakatos/">
@@ -16,23 +16,22 @@
   </a>
 </p>
 
-<details>
-<summary><strong>The truth behind the jokes</strong></summary>
+## The truth behind the jokes
 
-- **Coding in blood.** I wrote my [Spring Boot login](https://github.com/PanagiotisDrakatos/SpringBoot-Registration-Login-ThePerfectExample) as a student. It was one of my first attempts at getting authentication right.
-- **IPv6 blood, IPv4 sweat.** In 2016 I was trying to get a Windows app and a Java server to talk over [encrypted sockets](https://github.com/PanagiotisDrakatos/Universal-Encryption-Channel).
-- **Existing in 4D.** Time is the one dimension I can make expensive. [VDF4J](https://github.com/PanagiotisDrakatos/VDF4J) requires a sequence of steps to compute a result that others can verify quickly.
-- **Probably in a Tor exit node.** [T0rlib4j](https://github.com/PanagiotisDrakatos/T0rlib4j) lets my Java code control a Tor process. My whereabouts remain a mystery.
-- **Corrupting reality.exe.** So far, just pixels. My [image filters in C](https://github.com/PanagiotisDrakatos/Kernel_Image_Convolution) blur, sharpen and detect edges.
-- **Segmentation fault.** My [C++ memory tutorial](https://github.com/PanagiotisDrakatos/Memory-Management-and-Advanced-Debugging-techniques) walks through what happens in memory, one GDB step at a time.
-
-</details>
+<p align="center">
+  <a href="https://github.com/PanagiotisDrakatos/SpringBoot-Registration-Login-ThePerfectExample"><img src="./assets/truth-java.svg" alt="Coding in blood. As a student, I built a login form to learn how Spring Security works. Open Spring Boot login."></a>
+  <a href="https://github.com/PanagiotisDrakatos/Universal-Encryption-Channel"><img src="./assets/truth-sockets.svg" alt="IPv6 blood, IPv4 sweat. In 2016, I got a Windows app talking to a Java server over encrypted sockets. Open Encrypted sockets."></a>
+  <a href="https://github.com/PanagiotisDrakatos/VDF4J"><img src="./assets/truth-time.svg" alt="Existing in 4D. I made waiting part of the computation. Checking the result takes much less time. Open VDF4J."></a>
+  <a href="https://github.com/PanagiotisDrakatos/T0rlib4j"><img src="./assets/truth-tor.svg" alt="Probably in a Tor exit node. My Java library controls a Tor process. My whereabouts remain a mystery. Open T0rlib4j."></a>
+  <a href="https://github.com/PanagiotisDrakatos/Kernel_Image_Convolution"><img src="./assets/truth-pixels.svg" alt="Corrupting reality.exe. So far, just pixels. I wrote filters in C to blur, sharpen and detect edges. Open Image filters in C."></a>
+  <a href="https://github.com/PanagiotisDrakatos/Memory-Management-and-Advanced-Debugging-techniques"><img src="./assets/truth-memory.svg" alt="Segmentation fault. My C++ tutorial follows objects through memory, one GDB step at a time. Open C++ memory and GDB."></a>
+</p>
 
 ## A blockchain, from the ledger to the wallet
 
 I built [**Adrestus**](https://github.com/Adrestus-net/Adrestus) in Java to find out how a chain can split its work across zones. An [explorer](https://github.com/Adrestus-net/Adrestus-Transaction-Explorer) and a [wallet](https://github.com/Adrestus-net/AdrestusWallet) followed. The design is described in a [2022 paper](https://doi.org/10.1016/j.bcra.2022.100093).
 
-<a href="https://panagiotisdrakatos.github.io/PanagiotisDrakatos/#chain/arch"><img src="./docs/adrestus.webp" width="100%" alt="Main dependencies between the Adrestus modules. The API starts consensus, consensus builds blocks in the core, the core sends them through the network, and the network reads the ledger. The ledger stores state in a trie and verifies it with the crypto module."></a>
+<a href="https://panagiotisdrakatos.github.io/PanagiotisDrakatos/#shell/arch"><img src="./docs/adrestus.webp" width="100%" alt="Main dependencies between the Adrestus modules. The API starts consensus, consensus builds blocks in the core, the core sends them through the network, and the network reads the ledger. The ledger stores state in a trie and verifies it with the crypto module."></a>
 
 ## More projects
 
@@ -100,6 +99,14 @@ The jokes are mine. So is the responsibility for what I publish.
 ```java
 System.out.println("You've been warned.");
 ```
+
+## GitHub numbers
+
+<p align="center">
+  <a href="https://panagiotisdrakatos.github.io/PanagiotisDrakatos/#shell/record">
+    <img src="./github-metrics.svg" alt="GitHub Metrics with commits, pull requests, issues, stars, languages and contributions. Open the interactive numbers.">
+  </a>
+</p>
 
 ## GitHub activity
 
