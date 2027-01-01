@@ -18,6 +18,16 @@ async function tour(browser, engine, width) {
     })
     await page.goto(origin + '/themes.html?view=art')
     await page.waitForSelector('#cover')
+    if (engine === 'chromium') {
+      await page.emulateMedia({ forcedColors:'active', reducedMotion:'reduce' })
+      const active = page.locator('#themes [aria-pressed=true]')
+      await page.locator('#prev-theme').focus()
+      assert.equal(await active.evaluate(b => getComputedStyle(b).outlineStyle), 'solid')
+      await page.keyboard.press('Tab')
+      assert(await active.evaluate(b => b === document.activeElement))
+      assert.equal(await active.evaluate(b => getComputedStyle(b).outlineStyle), 'dashed')
+      await page.emulateMedia({ forcedColors:'none', reducedMotion:'reduce' })
+    }
     for (const theme of themes) {
       assert.equal(await page.getAttribute('body', 'data-theme'), theme)
       assert.equal(await page.getAttribute('#themes [aria-pressed=true]', 'data-skin'), theme)

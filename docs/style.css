@@ -360,7 +360,10 @@ body.paused #tx-flow .tx-animate,#body .slide[inert] #tx-flow .tx-animate{animat
  #body .slide[data-slide=hello] #cover .role{max-width:46cqw;line-height:1.2;font-size:clamp(12px,3.4cqw,14px)}
  #body .slide[data-slide=hello] #cover.is3d .nm{font-size:7.55cqw!important}
 }
-@media(forced-colors:active){#themes button[aria-pressed=true]{outline:3px solid Highlight;outline-offset:-4px}}
+@media(forced-colors:active){
+ #themes button[aria-pressed=true]{outline:3px solid Highlight;outline-offset:-4px}
+ #themes button[aria-pressed=true]:focus-visible{outline:3px dashed CanvasText;outline-offset:-4px}
+}
 
 #themes button[hidden]{display:none}
 #themes button:disabled{cursor:default;color:var(--soft)}
