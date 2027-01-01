@@ -19,10 +19,16 @@ assert.equal(projects.length, 13)
 assert.equal(refs.length, 30)
 assert.equal(new Set(refs).size, 30)
 assert(refs.includes('https://github.com/xpipe-io/xpipe/blob/25.5/dist/changelog/25.5.md'))
-assert.match(md, /#shell\/ad"><img src="\.\/assets\/transfer\.svg"/)
+const picture = md.match(/#shell\/ad">\s*(<picture>[\s\S]*?<\/picture>)/)
+assert(picture)
+assert.match(picture[1], /<img src="\.\/assets\/transfer\.svg"/)
+assert.match(picture[1], /media="\(prefers-reduced-motion: reduce\)" srcset="\.\/assets\/transfer-still\.svg"/)
 assert.match(md, /\[8 publications\]/)
 assert.doesNotMatch(md, /<details|7 peer-reviewed publications/)
 const svg = read('assets/transfer.svg').trim().replace(/\r\n/g, '\n')
+const still = read('assets/transfer-still.svg').trim().replace(/\r\n/g, '\n')
+assert.doesNotMatch(still, /@keyframes|animation\s*:|<script|href="[^#]/i)
+assert.equal(still.split('</style>')[1], svg.split('</style>')[1])
 assert.doesNotMatch(svg, /<script|href="[^#]/i)
 
 async function exercise(browser, width, reduce) {
@@ -34,8 +40,8 @@ async function exercise(browser, width, reduce) {
     await page.route('**/*', route => {
       const url = new URL(route.request().url())
       const file = url.pathname.slice(1) || 'index.html'
-      if (url.href === 'http://profile.test/assets/transfer.svg') {
-        return route.fulfill({ body: svg, contentType: 'image/svg+xml' })
+      if (url.href === 'http://profile.test/assets/transfer.svg' || url.href === 'http://profile.test/assets/transfer-still.svg') {
+        return route.fulfill({ body: url.href.endsWith('-still.svg') ? still : svg, contentType: 'image/svg+xml' })
       }
       if (url.origin !== 'http://profile.test' || !/^(?:[\w-]+\.(?:html|js|css|webp)|art\/[\w-]+\.svg)$/.test(file)) {
         return route.abort()
@@ -123,17 +129,19 @@ async function exercise(browser, width, reduce) {
     assert.equal(commits.size, 3)
     await page.getByRole('button', { name: 'Transfer', exact: true }).press('Enter')
     assert.equal(await page.locator('#route [aria-pressed=true]').getAttribute('data-go'), 'step-0')
-    await page.evaluate(async () => {
-      const image = new Image()
-      image.src = '/assets/transfer.svg'
-      image.width = 280
-      document.body.appendChild(image)
+    await page.evaluate(async ([markup, reduced]) => {
+      const host = document.createElement('div')
+      host.style.width = '280px'
+      host.innerHTML = markup
+      document.body.appendChild(host)
+      const image = host.querySelector('img')
       await image.decode()
+      if (image.currentSrc.endsWith('-still.svg') !== reduced) throw new Error('Wrong motion preference')
       const rect = image.getBoundingClientRect()
       if (!image.naturalWidth || !image.naturalHeight || Math.abs(rect.height - rect.width * 196 / 900) > 1) {
         throw new Error('Standalone diagram failed ' + [image.naturalWidth, image.naturalHeight, rect.width, rect.height])
       }
-    })
+    }, [picture[1], reduce])
     assert.deepEqual(errors, [])
   } finally { await page.close() }
 }

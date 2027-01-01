@@ -33,7 +33,12 @@ I built [**Adrestus**](https://github.com/Adrestus-net/Adrestus) in Java to find
 
 [Follow a transfer through consensus to its receipt](https://panagiotisdrakatos.github.io/PanagiotisDrakatos/#shell/ad) and open the commit for each step.
 
-<a href="https://panagiotisdrakatos.github.io/PanagiotisDrakatos/#shell/ad"><img src="./assets/transfer.svg" width="100%" alt="Transfer → Consensus → Receipt. Follow an Adrestus transaction across two zones and explore the code for each step."></a>
+<a href="https://panagiotisdrakatos.github.io/PanagiotisDrakatos/#shell/ad">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/transfer-still.svg">
+    <img src="./assets/transfer.svg" width="100%" alt="Transfer → Consensus → Receipt. Follow an Adrestus transaction across two zones and explore the code for each step.">
+  </picture>
+</a>
 
 <a href="https://panagiotisdrakatos.github.io/PanagiotisDrakatos/#shell/arch"><img src="./docs/adrestus.webp" width="100%" alt="Main dependencies between the Adrestus modules. The API starts consensus, consensus builds blocks in the core, the core sends them through the network, and the network reads the ledger. The ledger stores state in a trie and verifies it with the crypto module."></a>
 
