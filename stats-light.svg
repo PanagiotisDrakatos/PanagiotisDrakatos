@@ -8,8 +8,8 @@
         role="img"
         aria-labelledby="descId"
       >
-        <title id="titleId">Panagiotis Drakatos&#39; GitHub Stats, Rank: A-</title>
-        <desc id="descId">Total Stars Earned: 522, Total Commits  : 1625, Total PRs: 39, Total Issues: 47, Contributed to (last year): 8</desc>
+        <title id="titleId">Panagiotis Drakatos&#39; GitHub Stats, Rank: B+</title>
+        <desc id="descId">Total Stars Earned: 522, Total Commits  : 1635, Total PRs: 24, Total Issues: 46, Contributed to (last year): 9</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 86.0861767027035;
+        stroke-dashoffset: 94.6101888117087;
       }
     }
   
@@ -136,7 +136,7 @@
         <g class="rank-text">
           
         <text x="-5" y="3" alignment-baseline="central" dominant-baseline="central" text-anchor="middle" data-testid="level-rank-icon">
-          A-
+          B+
         </text>
       
         </g>
@@ -185,7 +185,7 @@
         x="224.01"
         y="12.5"
         data-testid="prs"
-      >39</text>
+      >24</text>
     </g>
   </g><g transform="translate(0, 63)">
     <g class="stagger" style="animation-delay: 900ms" transform="translate(25, 0)">
@@ -200,7 +200,7 @@
         x="224.01"
         y="12.5"
         data-testid="issues"
-      >47</text>
+      >46</text>
     </g>
   </g><g transform="translate(0, 84)">
     <g class="stagger" style="animation-delay: 1050ms" transform="translate(25, 0)">
@@ -215,7 +215,7 @@
         x="224.01"
         y="12.5"
         data-testid="contribs"
-      >8</text>
+      >9</text>
     </g>
   </g>
     </svg>
