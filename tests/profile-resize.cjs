@@ -20,24 +20,23 @@ async function check(browser, width) {
       return route.fulfill({ path: path.join(__dirname, '../docs', file) })
     })
     await page.goto('http://profile.test/')
-    await page.waitForSelector('#deck')
+    await page.waitForSelector('.profile-part')
     assert.equal(await page.title(), 'Panagiotis Drakatos · Terminal')
     assert.equal(await page.locator('#themes [data-skin]').count(), 8)
     assert.equal(await page.locator('body').getAttribute('data-theme'), 'shell')
     await page.evaluate(() => document.fonts.ready)
-    await page.locator('#fwd').click()
-    await page.waitForFunction(() => location.hash.startsWith('#shell/'))
-    await page.locator('#fwd').click()
+    await page.locator('#jump [data-go=jump-pj]').click()
     await page.waitForFunction(() => location.hash === '#shell/pj')
 
     for (const w of [width === 1366 ? 811 : 350, width, 768, 375, width]) {
       await page.setViewportSize({ width: w, height: 860 })
       await page.waitForFunction(expected => {
-        const deck = document.querySelector('#deck')
-        const slide = document.querySelector('.slide:not([inert])')
-        return innerWidth === expected && slide?.dataset.slide === 'pj' &&
-          Math.abs(deck.scrollLeft - 2 * deck.clientWidth) <= 2 &&
-          Math.abs(deck.getBoundingClientRect().height - slide.offsetHeight) <= 3
+        const parts = [...document.querySelectorAll('.profile-part')]
+        return innerWidth === expected && parts.length === 9 && parts.every((part, i) => {
+          const box = part.getBoundingClientRect()
+          return !part.inert && box.height > 0 && box.width <= innerWidth &&
+            (!i || parts[i - 1].getBoundingClientRect().bottom <= box.top + 1)
+        })
       }, w)
       // Let the browser deliver resize notifications before checking errors.
       await page.evaluate(() => new Promise(resolve =>
@@ -46,9 +45,10 @@ async function check(browser, width) {
     }
     await page.evaluate(() => { location.hash = '#chain/record' })
     await page.waitForFunction(() => location.hash === '#chain/record' &&
-      document.querySelector('.slide:not([inert])')?.dataset.slide === 'record')
-    await page.locator('.pager .dot').last().click()
-    await page.locator('#fwd').click()
+      document.body.dataset.theme === 'chain' && document.querySelector('#record').getBoundingClientRect().top < innerHeight)
+    await page.locator('#jump [data-go=jump-ethos]').click()
+    await page.waitForFunction(() => location.hash === '#chain/ethos' && document.activeElement.dataset.part === 'ethos')
+    await page.locator('#start').click()
     await page.waitForFunction(() => location.hash === '#chain')
     // Older links also put the route in the query. A fragment takes priority.
     for (const [url, id, key] of [
@@ -58,7 +58,7 @@ async function check(browser, width) {
     ]) {
       await page.goto('http://profile.test/' + url)
       await page.waitForFunction(([section, theme]) => location.hash === '#' + theme + '/' + section &&
-        document.querySelector('.slide:not([inert])')?.dataset.slide === section, [id, key])
+        document.querySelector('[data-part=' + section + ']')?.getBoundingClientRect().top < innerHeight, [id, key])
     }
     assert.deepEqual(errors, [])
   } finally {

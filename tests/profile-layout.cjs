@@ -44,7 +44,7 @@ async function check(browser, hash, width, failure = '') {
       await page.locator('#status').waitFor({ state: 'visible' })
       before = await page.locator('#pause').boundingBox()
     } finally { release() }
-    await page.waitForSelector('.slide:not([inert]) ' + (hash ? '#rs h2' : '#hello'))
+    await page.waitForSelector('.profile-part ' + (hash ? '#rs h2' : '#hello'))
     const elapsed = await page.evaluate(() => performance.now() - window.firstAttempt)
     if (failure) {
       const names = await page.evaluate(() => [...new Set(window.attempts)].sort())

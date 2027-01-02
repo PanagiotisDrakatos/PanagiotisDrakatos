@@ -22,7 +22,7 @@
     <circle id="tx-point" r="5.8" fill="#361f41" stroke="#ffc19a" stroke-width="2"/>
   </defs>
   <style>
-    #tx-flow{display:block;--tx-repeat:1}
+    #tx-flow{display:block;--tx-repeat:infinite}
     #tx-flow text{fill:#fff3ea;font:650 25px system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.45px;text-anchor:middle}
     @media(max-width:620px){#tx-flow text{font-size:38px}}
     @media(max-width:390px){#tx-flow text{font-size:45px}}

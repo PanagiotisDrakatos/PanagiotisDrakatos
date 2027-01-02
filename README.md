@@ -40,7 +40,12 @@ I built [**Adrestus**](https://github.com/Adrestus-net/Adrestus) in Java to find
   </picture>
 </a>
 
-<a href="https://panagiotisdrakatos.github.io/PanagiotisDrakatos/#shell/arch"><img src="./docs/adrestus.webp" width="100%" alt="Main dependencies between the Adrestus modules. The API starts consensus, consensus builds blocks in the core, the core sends them through the network, and the network reads the ledger. The ledger stores state in a trie and verifies it with the crypto module."></a>
+<a href="https://panagiotisdrakatos.github.io/PanagiotisDrakatos/#shell/arch">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="./docs/adrestus.webp">
+    <img src="./assets/adrestus.svg" width="100%" alt="Main dependencies between the Adrestus modules. The API starts consensus, consensus builds blocks in the core, the core sends them through the network, and the network reads the ledger. The ledger stores state in a trie and verifies it with the crypto module.">
+  </picture>
+</a>
 
 ## More projects
 

@@ -22,7 +22,7 @@
     <circle id="tx-point" r="5.8" fill="#361f41" stroke="#ffc19a" stroke-width="2"/>
   </defs>
   <style>
-    #tx-flow{display:block;--tx-repeat:1}
+    #tx-flow{display:block;--tx-repeat:infinite}
     #tx-flow text{fill:#fff3ea;font:650 25px system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.45px;text-anchor:middle}
     @media(max-width:620px){#tx-flow text{font-size:38px}}
     @media(max-width:390px){#tx-flow text{font-size:45px}}
@@ -43,13 +43,13 @@
     @keyframes tx-float{0%,25%,100%{transform:translateY(0)}10%{transform:translateY(-8px)}18%{transform:translateY(2px)}}
     @keyframes tx-bottom{0%,25%,100%{transform:translateY(0)}10%{transform:translateY(6px)}}
     @keyframes tx-send{0%,23%,100%{transform:translateX(0)}8%{transform:translateX(-5px)}16%{transform:translateX(7px)}}
-    @keyframes tx-left{0%,10%{opacity:0;transform:translateX(0)}15%{opacity:1}33%{opacity:1;transform:translateX(158px)}37%,88%{opacity:0;transform:translateX(160px)}89%{opacity:0;transform:translateX(0)}100%{opacity:1;transform:translateX(90px)}}
-    @keyframes tx-right{0%,49%{opacity:0;transform:translateX(0)}53%{opacity:1}70%{opacity:1;transform:translateX(158px)}74%,88%{opacity:0;transform:translateX(160px)}89%{opacity:0;transform:translateX(0)}100%{opacity:1;transform:translateX(90px)}}
+    @keyframes tx-left{0%,10%{opacity:0;transform:translateX(0)}15%{opacity:1}33%{opacity:1;transform:translateX(158px)}37%,100%{opacity:0;transform:translateX(160px)}}
+    @keyframes tx-right{0%,49%{opacity:0;transform:translateX(0)}53%{opacity:1}70%{opacity:1;transform:translateX(158px)}74%,100%{opacity:0;transform:translateX(160px)}}
     @keyframes tx-wave{0%,30%{transform:scale(.2);opacity:0}36%{opacity:.9}53%,100%{transform:scale(1.35);opacity:0}}
-    @keyframes tx-mesh{0%,28%{stroke-dashoffset:48}47%,100%{stroke-dashoffset:0}}
+    @keyframes tx-mesh{0%,28%{stroke-dashoffset:48}47%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:-48}}
     @keyframes tx-sheet{0%,59%,82%,100%{transform:translateY(0)}69%{transform:translateY(-5px)}}
-    @keyframes tx-stamp{0%,64%{transform:scale(.72);opacity:.65}75%{transform:scale(1.18);opacity:1}83%,100%{transform:scale(1);opacity:1}}
-    @keyframes tx-check{0%,69%{stroke-dashoffset:36}81%,100%{stroke-dashoffset:0}}
+    @keyframes tx-stamp{0%,64%{transform:scale(.72);opacity:.65}75%{transform:scale(1.18);opacity:1}83%,94%{transform:scale(1);opacity:1}100%{transform:scale(.72);opacity:.65}}
+    @keyframes tx-check{0%,69%{stroke-dashoffset:36}81%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:36}}
   </style>
   <rect x="1" y="1" width="898" height="194" rx="18" fill="url(#tx-ground)" stroke="#493854" stroke-width="2"/>
   <rect x="6" y="6" width="888" height="184" rx="14" fill="url(#tx-dots)"/>
