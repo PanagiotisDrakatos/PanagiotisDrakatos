@@ -31,6 +31,16 @@ assert.doesNotMatch(still, /@keyframes|animation\s*:|<script|href="[^#]/i)
 assert.equal(still.split('</style>')[1], svg.split('</style>')[1])
 assert.doesNotMatch(svg, /<script|href="[^#]/i)
 
+const map = md.match(/#shell\/arch">\s*(<picture>[\s\S]*?<\/picture>)/)
+assert(map)
+assert.match(map[1], /<img src="\.\/assets\/adrestus\.svg"/)
+assert.match(map[1], /media="\(prefers-reduced-motion: reduce\)" srcset="\.\/docs\/adrestus\.webp"/)
+const diagram = read('assets/adrestus.svg')
+assert.doesNotMatch(diagram, /<script|href="[^#]|role="button"/i)
+assert.equal(diagram.match(/class="ad-signal"/g)?.length, 11)
+assert.match(svg, /--tx-repeat:infinite/)
+assert.match(diagram, /animation:ad-edge [^;]*infinite/)
+
 async function exercise(browser, width, reduce) {
   const page = await browser.newPage({ viewport: { width, height: 864 }, hasTouch: width <= 390, reducedMotion: reduce ? 'reduce' : 'no-preference' })
   const errors = []
@@ -43,6 +53,12 @@ async function exercise(browser, width, reduce) {
       if (url.href === 'http://profile.test/assets/transfer.svg' || url.href === 'http://profile.test/assets/transfer-still.svg') {
         return route.fulfill({ body: url.href.endsWith('-still.svg') ? still : svg, contentType: 'image/svg+xml' })
       }
+      if (url.href === 'http://profile.test/assets/adrestus.svg') {
+        return route.fulfill({ body: diagram, contentType: 'image/svg+xml' })
+      }
+      if (url.href === 'http://profile.test/docs/adrestus.webp') {
+        return route.fulfill({ path: path.join(__dirname, '../docs/adrestus.webp') })
+      }
       if (url.origin !== 'http://profile.test' || !/^(?:[\w-]+\.(?:html|js|css|webp)|art\/[\w-]+\.svg)$/.test(file)) {
         return route.abort()
       }
@@ -51,16 +67,16 @@ async function exercise(browser, width, reduce) {
     await page.goto('http://profile.test/?theme=chain/mr')
     await page.waitForFunction(() => location.hash === '#chain/rs' && document.activeElement.id === 'credit-heading')
     await page.evaluate(() => { location.hash = '#shell/record' })
-    await page.waitForSelector('.slide:not([inert]) #record')
+    await page.waitForSelector('body[data-theme=shell] #record')
     await page.locator('#record [data-go=jump-rs]').click()
     await page.waitForFunction(() => location.hash === '#shell/rs')
     await page.evaluate(() => { location.hash = '#shell/rv' })
     await page.waitForFunction(() => location.hash === '#shell/rs' && document.activeElement.id === 'credit-heading')
     await page.evaluate(() => { location.hash = '#blueprint/rs' })
     await page.waitForFunction(() => location.hash === '#blueprint/rs' &&
-      document.querySelector('.slide:not([inert]) #rs h2')?.textContent === 'Papers & Contributions')
+      document.querySelector('body[data-theme=blueprint] #rs h2')?.textContent === 'Papers & Contributions')
     await page.evaluate(() => document.fonts.ready)
-    assert.equal(await page.locator('.slide').count(), 9)
+    assert.equal(await page.locator('.profile-part').count(), 9)
     assert.equal(await page.locator('#rs details').count(), 0)
     assert.deepEqual(await page.locator('#rs .articles a[href^="https://doi.org"], #rs .credits a').evaluateAll(links => links.map(a => a.href)), refs)
     const decode = rows => page.evaluate(values => {
@@ -85,7 +101,7 @@ async function exercise(browser, width, reduce) {
     }
     await page.locator('#rs [data-go=jump-ad]').click()
     await page.waitForFunction(() => location.hash === '#blueprint/ad' &&
-      document.querySelector('.slide:not([inert]) #tx-flow'))
+      document.querySelector('.profile-part #tx-flow'))
     const flow = page.locator('#tx-flow')
     assert(await flow.evaluate((current, source) => {
       const t = document.createElement('template')
@@ -94,19 +110,25 @@ async function exercise(browser, width, reduce) {
     }, svg))
     const running = () => flow.locator('.tx-left').evaluate(e => getComputedStyle(e).animationName)
     assert.equal(await running(), reduce ? 'none' : 'tx-left')
+    const animation = () => page.evaluate(() => ['.tx-left', '.ad-signal'].map(sel => {
+      const css = getComputedStyle(document.querySelector(sel))
+      return css.animationName === 'none' ? 'none' : css.animationIterationCount
+    }))
+    const expected = reduce ? 'none' : 'infinite'
+    assert.deepEqual(await animation(), [expected, expected])
     if (!reduce) {
       await page.locator('#pause').click()
       await page.waitForFunction(() => document.body.classList.contains('paused'))
       assert.equal(await running(), 'none')
+      assert.deepEqual(await animation(), ['none', 'none'])
+      await page.locator('#pause').click()
+      assert.deepEqual(await animation(), ['infinite', 'infinite'])
     }
+    const mounted = await flow.elementHandle()
     const commits = new Set()
     for (const [index, name] of ['Transfer', 'Consensus', 'Receipt'].entries()) {
       const button = page.getByRole('button', { name, exact: true })
-      await page.waitForFunction(() => {
-        const d = document.querySelector('#deck')
-        const active = d.querySelector('.slide:not([inert])')
-        return active?.dataset.slide === 'ad' && Math.abs(d.scrollLeft - Array.from(d.children).indexOf(active) * d.clientWidth) < 2
-      })
+      assert.equal(await page.locator('[data-part=ad][inert]').count(), 0)
       const label = flow.locator('text').nth(index)
       await label.scrollIntoViewIfNeeded()
       // WebKit can report the SVG origin for every text bounding box.
@@ -128,6 +150,7 @@ async function exercise(browser, width, reduce) {
       commits.add(href)
     }
     assert.equal(commits.size, 3)
+    assert(await mounted.evaluate(el => el === document.querySelector('#tx-flow')))
     await page.getByRole('button', { name: 'Transfer', exact: true }).press('Enter')
     assert.equal(await page.locator('#route [aria-pressed=true]').getAttribute('data-go'), 'step-0')
     await page.evaluate(async ([markup, reduced]) => {
@@ -143,6 +166,16 @@ async function exercise(browser, width, reduce) {
         throw new Error('Standalone diagram failed ' + [image.naturalWidth, image.naturalHeight, rect.width, rect.height])
       }
     }, [picture[1], reduce])
+    await page.evaluate(async ([markup, reduced]) => {
+      const host = document.createElement('div')
+      host.innerHTML = markup
+      document.body.appendChild(host)
+      const img = host.querySelector('img')
+      await img.decode()
+      if (img.currentSrc.endsWith('.webp') !== reduced || Math.abs(img.naturalWidth / img.naturalHeight - 1238 / 522) > .02) {
+        throw new Error('Unexpected module map')
+      }
+    }, [map[1], reduce])
     assert.deepEqual(errors, [])
   } finally { await page.close() }
 }

@@ -35,27 +35,34 @@ async function tour(browser, engine, width) {
       assert.equal(await page.locator('#rs .articles li').count(), 8)
       assert.equal(await page.locator('#rs .credits li').count(), 13)
       assert.match(await page.locator('#rs').innerText(), /XPipe/i)
-      const pages = await page.locator('.slide').evaluateAll(s => s.map(e => e.dataset.slide))
-      assert.deepEqual([...pages].sort(), ['ad','arch','drive','ethos','hello','intro','pj','record','rs'])
-      for (const [i, id] of pages.entries()) {
-        const result = await page.evaluate(async i => {
-          document.querySelectorAll('.dot')[i].click()
-          await document.fonts.ready
-          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))
-          const sel = s => document.querySelector(s)
-          const d = sel('#deck'), s = sel('.slide:not([inert])')
-          // The Numbers report can finish decoding after the first resize callback.
-          for (let attempt=0; attempt<24 && Math.abs(d.clientHeight - s.offsetHeight)>3; attempt++) {
-            await new Promise(resolve => requestAnimationFrame(resolve))
-          }
-          return { id: s?.dataset.slide, hash: location.hash,
-            align: Math.abs(d.scrollLeft - d.clientWidth * i) <= 2,
-            fit: document.documentElement.scrollWidth <= innerWidth + 1 && s.scrollWidth <= s.clientWidth + 2,
-            height: Math.abs(d.clientHeight - s.offsetHeight) <= 3, noMotion: !sel('.outgoing') }
-        }, i)
-        assert.deepEqual(result, {id, hash: '#' + theme + (i ? '/' + id : ''), align:true, fit:true, height:true, noMotion:true},
-          JSON.stringify([engine, width, theme, id, result]))
+      // No clicks, horizontal scrolling or slide state needed to read the whole profile.
+      const parts = await page.locator('.profile-part').evaluateAll(nodes => nodes.map((el, i) => {
+        const bounds = el.getBoundingClientRect()
+        const prev = nodes[i - 1]?.getBoundingClientRect()
+        const css = getComputedStyle(el)
+        return {
+          id: el.dataset.part,
+          visible: !el.closest('[hidden],[inert],[aria-hidden=true]') && css.visibility === 'visible' &&
+            css.display !== 'none' && Number(css.opacity) > 0 && bounds.height > 50,
+          flow: (!prev || bounds.top >= prev.bottom - 1) && bounds.left >= 0 && bounds.right <= innerWidth + 1,
+          fit: document.documentElement.scrollWidth <= innerWidth + 1 && el.scrollWidth <= el.clientWidth + 2
+        }
+      }))
+      const order = parts.map(p => p.id)
+      assert.deepEqual([...order].sort(), ['ad','arch','drive','ethos','hello','intro','pj','record','rs'])
+      for (const part of parts) {
+        assert.deepEqual(part, { id: part.id, visible:true, flow:true, fit:true },
+          JSON.stringify([engine, width, theme, part]))
       }
+      assert.equal(await page.locator('#fwd,#back,#deck,.pager,[data-go^=slide-],.outgoing').count(), 0)
+      assert.equal(await page.locator('#github-activity .gh-img').count(), 7)
+      assert.equal(await page.locator('#tx-flow').count(), 1)
+      assert.equal(await page.locator('.dgm .ad-signal').count(), 11)
+      await page.locator('#jump [data-go=jump-intro]').click()
+      await page.waitForFunction(() => document.activeElement.dataset.part === 'intro')
+      assert.equal(new URL(page.url()).hash, '#' + theme + '/intro')
+      await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight))
+      await page.waitForFunction(() => document.querySelector('#ethos').getBoundingClientRect().top < innerHeight)
       await page.locator('#start').click()
       await page.locator('#next-theme').click()
     }
@@ -70,16 +77,24 @@ async function tour(browser, engine, width) {
       }
     })
     assert.equal(new URL(page.url()).hash, '#cyberface')
+    await page.goto(origin + '/#atlas/intro')
+    await page.waitForFunction(() => {
+      const target = document.querySelector('[data-part=intro]')
+      if (!target || document.body.dataset.theme !== 'atlas') return false
+      const gap = target.getBoundingClientRect().top - document.querySelector('#roof').getBoundingClientRect().bottom
+      return gap >= 0 && gap < 28
+    })
+    assert.equal(await page.locator('.profile-part').count(), 9)
     await page.goto(origin + '/themes.html?theme=orbit#chain')
     await page.waitForSelector('body[data-theme=chain] #cover')
     await page.evaluate(() => {location.hash = '#orbit/rs'})
-    await page.waitForSelector('body[data-theme=orbit] .slide:not([inert]) #rs')
+    await page.waitForSelector('body[data-theme=orbit] .profile-part #rs')
     await page.locator('#next-theme').click()
     assert.equal(new URL(page.url()).hash, '#blueprint/rs')
     await page.goBack()
-    await page.waitForSelector('body[data-theme=orbit] .slide:not([inert]) #rs')
+    await page.waitForSelector('body[data-theme=orbit] .profile-part #rs')
     assert.deepEqual(errors, [])
-    console.log(engine, width, '8 themes, 72 pages, controls and history PASS')
+    console.log(engine, width, '8 themes, 72 sections, controls and history PASS')
   } finally { await page.close() }
 }
 ;(async () => {
