@@ -369,3 +369,5 @@ body.paused #tx-flow .tx-animate{animation:none!important}
  #body #hello{padding-bottom:72px}
  #body [data-part=intro] .open{padding-top:14px}
 }
+
+#body .dgm svg[data-g=adrestus] [data-node-id] .t-muted{fill:color-mix(in srgb,var(--soft) 60%,var(--fg))}
